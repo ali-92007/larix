@@ -17,7 +17,7 @@ class ThrottleRequests
         $key = hash('sha256', $request->ip() . '|' . $request->path());
         $directory = function_exists('storage_path')
             ? storage_path('framework/ratelimit')
-            : dirname(__DIR__, 5) . '/storage/framework/ratelimit';
+            : dirname(__DIR__, 4) . '/storage/framework/ratelimit';
 
         if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
             return $this->unavailableResponse($request);
