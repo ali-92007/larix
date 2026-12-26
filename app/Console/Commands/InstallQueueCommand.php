@@ -38,38 +38,41 @@ class InstallQueueCommand
 
     protected function installPackages(): void
     {
-        echo "  \033[34m[1/7]\033[0m Installing composer packages...\n";
-
-        $packages = implode(' ', array_map(
-            fn($pkg, $ver) => escapeshellarg("{$pkg}:{$ver}"),
-            array_keys($this->requiredPackages),
-            $this->requiredPackages
-        ));
+        echo "  \\033[34m[1/7]\\033[0m Installing composer packages...\\n";
 
         $composerJson = base_path('composer.json');
         $data = json_decode(file_get_contents($composerJson), true);
 
-        $changed = false;
-        foreach ($this->requiredPackages as $pkg => $ver) {
-            if (!isset($data['require'][$pkg])) {
-                $data['require'][$pkg] = $ver;
-                $changed = true;
-                echo "    + Added: {$pkg}\n";
+        if (!is_array($data)) {
+            throw new \\RuntimeException('Unable to read composer.json.');
+        }
+
+        $missing = [];
+        foreach ($this->requiredPackages as $package => $version) {
+            if (!isset($data['require'][$package])) {
+                $missing[] = escapeshellarg("{$package}:{$version}");
+                echo "    + Adding: {$package}\\n";
             } else {
-                echo "    ✓ Already exists: {$pkg}\n";
+                echo "    ✓ Already exists: {$package}\\n";
             }
         }
 
-        if ($changed) {
-            file_put_contents(
-                $composerJson,
-                json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n"
-            );
-
-            echo "\n    Running composer install...\n";
-            passthru('composer install -d ' . escapeshellarg(base_path()) . ' -q');
-            echo "    \033[32mDone.\033[0m\n";
+        if ($missing === []) {
+            return;
         }
+
+        $command = 'composer require ' . implode(' ', $missing)
+            . ' -d ' . escapeshellarg(base_path())
+            . ' --no-interaction --quiet';
+
+        echo "\\n    Running Composer...\\n";
+        passthru($command, $exitCode);
+
+        if ($exitCode !== 0) {
+            throw new \\RuntimeException('Composer failed to install Queue dependencies.');
+        }
+
+        echo "    \\033[32mDone.\\033[0m\\n";
     }
 
     protected function publishConfig(): void
