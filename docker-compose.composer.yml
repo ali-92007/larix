@@ -1,0 +1,31 @@
+services:
+  builder:
+    image: chialab/php:8.4-apache
+    working_dir: /var/www
+#    user: www-data
+    volumes:
+        - ./configuration/php.ini:/usr/local/etc/php/conf.d/php.ini
+        - .:/var/www
+    networks:
+      - serv
+#    command: bash -c "mkdir -p /var/www/storage/framework/{cache,sessions,testing,views}  storage/app storage/logs && composer config -g repos.packagist composer https://package-mirror.liara.ir/repository/composer/ && composer i && php artisan key:generate  && /bin/bash"
+    command: bash -c "mkdir -p /var/www/storage/framework/{cache,sessions,testing,views}  storage/app storage/logs && composer i && php artisan key:generate  && /bin/bash"
+
+  console:
+    image: chialab/php:8.4-apache
+    working_dir: /var/www
+    user: www-data
+    volumes:
+        - ./configuration/php.ini:/usr/local/etc/php/conf.d/php.ini
+        - .:/var/www
+    networks:
+      - serv
+#    command: bash -c "mkdir -p /var/www/storage/framework/{cache,sessions,testing,views}  storage/app storage/logs && composer config -g repos.packagist composer https://package-mirror.liara.ir/repository/composer/ && /bin/bash"
+    command: bash -c "mkdir -p /var/www/storage/framework/{cache,sessions,testing,views}  storage/app storage/logs /bin/bash"
+
+
+
+networks:
+    serv:
+        external: true
+

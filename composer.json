@@ -1,0 +1,25 @@
+{
+    "name": "alhadi/commission",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Alhadi\\Commission\\": "./"
+        },
+        "files": [
+            "./app/helper/global.php"
+        ]
+    },
+    "authors": [
+        {
+            "name": "alhadi"
+        }
+    ],
+    "require": {
+        "illuminate/routing": "^13.15",
+        "illuminate/events": "^13.16",
+        "illuminate/database": "^13.16",
+        "illuminate/filesystem": "^13.16",
+        "illuminate/config": "^13.16",
+        "vlucas/phpdotenv": "^5.6"
+    }
+}
