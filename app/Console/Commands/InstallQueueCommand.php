@@ -1,6 +1,6 @@
 <?php
 
-namespace Alhadi\Commission\app\Console\Commands;
+namespace Larix\app\Console\Commands;
 
 class InstallQueueCommand
 {
@@ -194,7 +194,7 @@ class InstallQueueCommand
         $kernelPath = base_path('app/Console/Kernel.php');
         $content    = file_get_contents($kernelPath);
 
-        $useStatement = 'use Alhadi\Commission\app\Console\Commands\QueueWorkCommand;';
+        $useStatement = 'use Larix\app\Console\Commands\QueueWorkCommand;';
         $classEntry   = 'QueueWorkCommand::class,';
 
         if (str_contains($content, 'QueueWorkCommand')) {
@@ -313,7 +313,7 @@ PHP;
         return <<<'PHP'
 <?php
 
-namespace Alhadi\Commission\app\Console\Commands;
+namespace Larix\app\Console\Commands;
 
 use Illuminate\Queue\Worker;
 use Illuminate\Queue\WorkerOptions;
