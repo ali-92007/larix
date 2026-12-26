@@ -1,26 +1,10 @@
 <?php
 
-use Illuminate\Config\Repository;
-use Illuminate\Filesystem\Filesystem;
+// Backward-compatible access to the configuration repository managed by Application.
+$app = $GLOBALS['larix'] ?? null;
 
-global $container;
-
-$config = new Repository;
-
-$filesystem = new Filesystem;
-
-$configPath = __DIR__ . '/../config';
-
-if ($filesystem->isDirectory($configPath)) {
-    foreach ($filesystem->files($configPath) as $file) {
-        $file_conf = $filesystem->name($file);
-
-        $config->set($file_conf, require $file->getRealPath());
-    }
+if (!$app instanceof \\Larix\\Foundation\\Application) {
+    throw new RuntimeException('The Larix application has not been bootstrapped.');
 }
 
-$container->instance('config', $config);
-$container->bind(\Illuminate\Contracts\Config\Repository::class, function () use ($config) {
-    return $config;
-});
-return $config;
+return $app->make('config');
