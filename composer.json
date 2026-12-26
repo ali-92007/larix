@@ -1,9 +1,9 @@
 {
-    "name": "alhadi/commission",
+    "name": "ali-92007/larix",
     "type": "project",
     "autoload": {
         "psr-4": {
-            "Alhadi\\Commission\\": "./"
+            "Larix\\": "./"
         },
         "files": [
             "./app/helper/global.php"
@@ -11,7 +11,7 @@
     },
     "authors": [
         {
-            "name": "alhadi"
+            "name": "Ali Shahbazpour"
         }
     ],
     "require": {
@@ -21,5 +21,6 @@
         "illuminate/filesystem": "^13.16",
         "illuminate/config": "^13.16",
         "vlucas/phpdotenv": "^5.6"
-    }
+    },
+    "description": "A lightweight, Laravel-inspired PHP framework."
 }
