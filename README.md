@@ -4,7 +4,7 @@ A lightweight, Laravel-inspired PHP framework focused on a small core and a fami
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.3+
 - Composer
 - PDO extension and the PDO driver for your database
 
