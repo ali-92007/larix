@@ -13,6 +13,7 @@ use Illuminate\Routing\Contracts\ControllerDispatcher as ControllerDispatcherCon
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Facade;
 use Illuminate\Http\Request;
+use Larix\Foundation\Http\Kernel as HttpKernel;
 use Symfony\Component\HttpFoundation\Response;
 
 class Application
