@@ -1,6 +1,6 @@
 <?php
 
-namespace Alhadi\Commission\app\Console\Commands;
+namespace Larix\app\Console\Commands;
 
 class ServeCommand
 {
