@@ -50,6 +50,7 @@ class Application
         $this->loadConfiguration();
         $this->registerEvents();
         $this->registerDatabase();
+        $this->registerCache();
         $this->registerQueue();
         $this->registerRouter();
 
@@ -113,6 +114,18 @@ class Application
         $this->database = $capsule;
         $this->container->instance('db', $capsule);
         $this->container->instance('db.manager', $capsule->getDatabaseManager());
+    }
+
+    /**
+     * Load optional cache support when it has been installed.
+     */
+    protected function registerCache(): void
+    {
+        $cacheBootstrap = $this->basePath('bootstrap/cache.php');
+
+        if (is_file($cacheBootstrap)) {
+            require $cacheBootstrap;
+        }
     }
 
     /**
