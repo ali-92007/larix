@@ -45,6 +45,30 @@ php artisan migrate:rollback
 php artisan migrate:fresh
 ```
 
+## Optional Cache
+
+Install Cache support when your application needs it:
+
+```bash
+php artisan install:cache
+```
+
+The installer adds `illuminate/cache`, publishes `config/cache.php` and
+`bootstrap/cache.php`, and prepares the file-cache directory. Cache support
+is loaded automatically only when installed.
+
+Available stores:
+
+- `file` — persistent local file cache (default)
+- `database` — requires the published migration and `php artisan migrate`
+- `array` — in-memory cache for the current process
+
+Set `CACHE_STORE` in `.env` to choose a store. Clear the selected store with:
+
+```bash
+php artisan cache:clear
+```
+
 ## Console commands
 
 List available commands:
