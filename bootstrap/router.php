@@ -1,13 +1,10 @@
 <?php
-global $dispatcher, $container;
-$router = new \Illuminate\Routing\Router($dispatcher, $container);
 
-$container->instance('router', $router);
-$container->bind(\Illuminate\Routing\Router::class, function () use ($router) {
-    return $router;
-});
+// Backward-compatible access to the router managed by the Application.
+$app = $GLOBALS['larix'] ?? null;
 
+if (!$app instanceof \\Larix\\Foundation\\Application) {
+    throw new RuntimeException('The Larix application has not been bootstrapped.');
+}
 
-require_once __DIR__ . '/../routes/web.php';
-
-return $router;
+return $app->router();

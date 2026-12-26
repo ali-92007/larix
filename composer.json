@@ -3,7 +3,8 @@
     "type": "library",
     "autoload": {
         "psr-4": {
-            "App\\": "app/"
+            "Larix\\\\": "src/",
+            "App\\\\": "app/"
         },
         "files": [
             "./app/helper/global.php"
