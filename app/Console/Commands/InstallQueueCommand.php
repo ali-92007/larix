@@ -1,6 +1,6 @@
 <?php
 
-namespace Larix\App\Console\Commands;
+namespace App\Console\Commands;
 
 class InstallQueueCommand
 {
@@ -194,7 +194,7 @@ class InstallQueueCommand
         $kernelPath = base_path('app/Console/Kernel.php');
         $content    = file_get_contents($kernelPath);
 
-        $useStatement = 'use Larix\App\Console\Commands\QueueWorkCommand;';
+        $useStatement = 'use App\Console\Commands\QueueWorkCommand;';
         $classEntry   = 'QueueWorkCommand::class,';
 
         if (str_contains($content, 'QueueWorkCommand')) {
@@ -203,7 +203,7 @@ class InstallQueueCommand
 
         // Add use statement after last use
         $content = preg_replace(
-            '/(use Larix\\\\App\\\\Console\\\\Commands\\\\[^;]+;)(?!.*use Larix)/s',
+            '/(use App\\\\Console\\\\Commands\\\\[^;]+;)(?!.*use Larix)/s',
             '$1' . "\n" . $useStatement,
             $content
         );
@@ -313,7 +313,7 @@ PHP;
         return <<<'PHP'
 <?php
 
-namespace Larix\App\Console\Commands;
+namespace App\Console\Commands;
 
 use Illuminate\Queue\Worker;
 use Illuminate\Queue\WorkerOptions;
