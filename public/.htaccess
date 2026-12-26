@@ -3,7 +3,6 @@
         Options -MultiViews -Indexes
     </IfModule>
     RewriteEngine On
-    RewriteRule ^layer$ layer.php [L]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
