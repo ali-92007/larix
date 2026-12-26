@@ -122,9 +122,46 @@ class Application
         $this->container->instance('router', $router);
         $this->container->instance(Router::class, $router);
 
+        $this->registerMiddleware();
+
         $routes = $this->basePath('routes/web.php');
         if (is_file($routes)) {
             require $routes;
+        }
+    }
+
+    /**
+     * Register a route middleware alias.
+     */
+    public function aliasMiddleware(string $name, string $middleware): static
+    {
+        $this->router()->aliasMiddleware($name, $middleware);
+
+        return $this;
+    }
+
+    /**
+     * Register a reusable route middleware group.
+     *
+     * @param array<int, string> $middleware
+     */
+    public function middlewareGroup(string $name, array $middleware): static
+    {
+        $this->router()->middlewareGroup($name, $middleware);
+
+        return $this;
+    }
+
+    protected function registerMiddleware(): void
+    {
+        $aliases = config('middleware.aliases', []);
+        foreach ($aliases as $name => $middleware) {
+            $this->router->aliasMiddleware($name, $middleware);
+        }
+
+        $groups = config('middleware.groups', []);
+        foreach ($groups as $name => $middleware) {
+            $this->router->middlewareGroup($name, $middleware);
         }
     }
 
