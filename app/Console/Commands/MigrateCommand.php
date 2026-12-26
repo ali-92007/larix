@@ -1,6 +1,6 @@
 <?php
 
-namespace Larix\app\Console\Commands;
+namespace Larix\App\Console\Commands;
 
 use Illuminate\Database\Capsule\Manager as Capsule;
 
