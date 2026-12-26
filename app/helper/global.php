@@ -93,10 +93,10 @@ if (! function_exists('abort')) {
     function abort(int $code, string $message = '', array $headers = []): never
     {
         if ($code < 400 || $code > 599) {
-            throw new \\InvalidArgumentException('HTTP abort status code must be between 400 and 599.');
+            throw new \InvalidArgumentException('HTTP abort status code must be between 400 and 599.');
         }
 
-        throw new \\Symfony\\Component\\HttpKernel\\Exception\\HttpException(
+        throw new \Symfony\Component\HttpKernel\Exception\HttpException(
             $code,
             $message,
             null,
