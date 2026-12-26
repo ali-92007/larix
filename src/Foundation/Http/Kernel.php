@@ -1,12 +1,12 @@
 <?php
 
-namespace Larix\\Foundation\\Http;
+namespace Larix\Foundation\Http;
 
-use Illuminate\\Http\\Request;
-use Illuminate\\Routing\\Router;
-use Symfony\\Component\\HttpFoundation\\Response;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Router;
+use Larix\Foundation\Application;
+use Symfony\Component\HttpFoundation\Response;
 use Throwable;
-use Larix\\Foundation\\Application;
 
 class Kernel
 {
