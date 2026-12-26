@@ -17,6 +17,8 @@ class Kernel
         MakeMigrationCommand::class,
         ServeCommand::class,
         InstallQueueCommand::class,
+        InstallCacheCommand::class,
+        CacheClearCommand::class,
     ];
 
     /**
