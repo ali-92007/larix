@@ -14,6 +14,7 @@ use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Facade;
 use Illuminate\Http\Request;
 use Larix\Foundation\Http\Kernel as HttpKernel;
+use Larix\Foundation\Exceptions\Handler as ExceptionHandler;
 use Symfony\Component\HttpFoundation\Response;
 
 class Application
@@ -61,6 +62,7 @@ class Application
         $this->container->instance(self::class, $this);
         $this->container->instance('app', $this);
         $this->container->instance('path.base', $this->basePath);
+        $this->container->singleton(ExceptionHandler::class);
 
         $this->container->bind(CallableDispatcherContract::class, function ($container) {
             return new CallableDispatcher($container);
@@ -147,7 +149,7 @@ class Application
         $this->ensureBootstrapped();
 
         if ($this->httpKernel === null) {
-            $this->httpKernel = new HttpKernel($this, $this->router);
+            $this->httpKernel = new HttpKernel($this, $this->router, $this->container->make(ExceptionHandler::class));
             $this->container->instance(HttpKernel::class, $this->httpKernel);
         }
 
