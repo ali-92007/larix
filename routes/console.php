@@ -5,5 +5,5 @@
  *
  * Example:
  *
- *   $kernel->register(new \Larix\App\Console\Commands\YourCommand);
+ *   $kernel->register(new \App\Console\Commands\YourCommand);
  */

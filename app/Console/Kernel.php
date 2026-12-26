@@ -1,11 +1,11 @@
 <?php
 
-namespace Larix\App\Console;
+namespace App\Console;
 
-use Larix\App\Console\Commands\InstallQueueCommand;
-use Larix\App\Console\Commands\MakeMigrationCommand;
-use Larix\App\Console\Commands\MigrateCommand;
-use Larix\App\Console\Commands\ServeCommand;
+use App\Console\Commands\InstallQueueCommand;
+use App\Console\Commands\MakeMigrationCommand;
+use App\Console\Commands\MigrateCommand;
+use App\Console\Commands\ServeCommand;
 
 class Kernel
 {
