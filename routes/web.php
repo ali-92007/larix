@@ -1,6 +1,6 @@
 <?php
 
-use Alhadi\Commission\app\Http\Controllers\Controller;
+use Larix\app\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Route;
 
 Route::fallback(function () {
