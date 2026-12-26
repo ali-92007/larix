@@ -146,7 +146,12 @@ class Application
     {
         $this->ensureBootstrapped();
 
-        return $this->httpKernel ??= new HttpKernel($this, $this->router);
+        if ($this->httpKernel === null) {
+            $this->httpKernel = new HttpKernel($this, $this->router);
+            $this->container->instance(HttpKernel::class, $this->httpKernel);
+        }
+
+        return $this->httpKernel;
     }
 
     public function make(string $abstract, array $parameters = []): mixed
