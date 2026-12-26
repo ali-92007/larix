@@ -22,6 +22,7 @@ class Application
     protected bool $bootstrapped = false;
     protected ?Router $router = null;
     protected ?Capsule $database = null;
+    protected ?HttpKernel $httpKernel = null;
 
     public function __construct(?string $basePath = null)
     {
@@ -128,13 +129,23 @@ class Application
     {
         $this->ensureBootstrapped();
 
-        return $this->router->dispatch($request ?? Request::capture());
+        return $this->httpKernel()->handle($request);
     }
 
     public function run(): void
     {
-        $response = $this->handle();
+        $request = Request::capture();
+        $response = $this->handle($request);
+
         $response->send();
+        $this->httpKernel()->terminate($request, $response);
+    }
+
+    public function httpKernel(): HttpKernel
+    {
+        $this->ensureBootstrapped();
+
+        return $this->httpKernel ??= new HttpKernel($this, $this->router);
     }
 
     public function make(string $abstract, array $parameters = []): mixed
