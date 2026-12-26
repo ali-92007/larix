@@ -50,6 +50,7 @@ class Application
         $this->loadConfiguration();
         $this->registerEvents();
         $this->registerDatabase();
+        $this->registerQueue();
         $this->registerRouter();
 
         $this->bootstrapped = true;
@@ -112,6 +113,18 @@ class Application
         $this->database = $capsule;
         $this->container->instance('db', $capsule);
         $this->container->instance('db.manager', $capsule->getDatabaseManager());
+    }
+
+    /**
+     * Load the optional queue bootstrap when Queue support is installed.
+     */
+    protected function registerQueue(): void
+    {
+        $queueBootstrap = $this->basePath('bootstrap/queue.php');
+
+        if (is_file($queueBootstrap)) {
+            require $queueBootstrap;
+        }
     }
 
     protected function registerRouter(): void
