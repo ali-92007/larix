@@ -5,6 +5,7 @@ namespace Larix\Foundation\Http;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Router;
 use Larix\Foundation\Application;
+use Larix\Foundation\Exceptions\Handler;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
@@ -12,11 +13,13 @@ class Kernel
 {
     protected Application $app;
     protected Router $router;
+    protected Handler $exceptionHandler;
 
-    public function __construct(Application $app, Router $router)
+    public function __construct(Application $app, Router $router, Handler $exceptionHandler)
     {
         $this->app = $app;
         $this->router = $router;
+        $this->exceptionHandler = $exceptionHandler;
     }
 
     /**
@@ -37,7 +40,7 @@ class Kernel
             $response = $this->router->dispatch($request);
         } catch (Throwable $exception) {
             $events->dispatch('larix.request.exception', [$exception, $request]);
-            throw $exception;
+            $response = $this->exceptionHandler->render($request, $exception);
         }
 
         $events->dispatch('larix.request.handled', [$request, $response]);
