@@ -38,22 +38,22 @@ class InstallQueueCommand
 
     protected function installPackages(): void
     {
-        echo "  \\033[34m[1/7]\\033[0m Installing composer packages...\\n";
+        echo "  \033[34m[1/7]\033[0m Installing composer packages...\n";
 
         $composerJson = base_path('composer.json');
         $data = json_decode(file_get_contents($composerJson), true);
 
         if (!is_array($data)) {
-            throw new \\RuntimeException('Unable to read composer.json.');
+            throw new \RuntimeException('Unable to read composer.json.');
         }
 
         $missing = [];
         foreach ($this->requiredPackages as $package => $version) {
             if (!isset($data['require'][$package])) {
                 $missing[] = escapeshellarg("{$package}:{$version}");
-                echo "    + Adding: {$package}\\n";
+                echo "    + Adding: {$package}\n";
             } else {
-                echo "    ✓ Already exists: {$package}\\n";
+                echo "    ✓ Already exists: {$package}\n";
             }
         }
 
@@ -65,14 +65,14 @@ class InstallQueueCommand
             . ' -d ' . escapeshellarg(base_path())
             . ' --no-interaction --quiet';
 
-        echo "\\n    Running Composer...\\n";
+        echo "\n    Running Composer...\n";
         passthru($command, $exitCode);
 
         if ($exitCode !== 0) {
-            throw new \\RuntimeException('Composer failed to install Queue dependencies.');
+            throw new \RuntimeException('Composer failed to install Queue dependencies.');
         }
 
-        echo "    \\033[32mDone.\\033[0m\\n";
+        echo "    \033[32mDone.\033[0m\n";
     }
 
     protected function publishConfig(): void
@@ -177,7 +177,7 @@ class InstallQueueCommand
         $consolePath = base_path('routes/console.php');
         $content = file_exists($consolePath) ? file_get_contents($consolePath) : "<?php\n";
 
-        $registration = '$kernel->register(new \\App\\Console\\Commands\\QueueWorkCommand);';
+        $registration = '$kernel->register(new \App\Console\Commands\QueueWorkCommand);';
 
         if (str_contains($content, 'QueueWorkCommand')) {
             echo "    ✓ Queue command already registered, skipping.\n";
