@@ -3,16 +3,12 @@
 
 require __DIR__ . '/vendor/autoload.php';
 
-// Load .env
-$envFile = __DIR__ . '/.env';
-if (file_exists($envFile)) {
-    $dotenv = Dotenv\Dotenv::createUnsafeImmutable(__DIR__);
-    $dotenv->load();
+$envPath = __DIR__ . '/.env';
+if (is_file($envPath)) {
+    Dotenv\Dotenv::createUnsafeImmutable(__DIR__)->safeLoad();
 }
 
-// Bootstrap app (config + database)
-$container = require __DIR__ . '/bootstrap/app.php';
+$app = require __DIR__ . '/bootstrap/app.php';
 
-// Run kernel
-$kernel = new \App\Console\Kernel();
+$kernel = $app->make(\App\Console\Kernel::class);
 $kernel->run($argv);
