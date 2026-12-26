@@ -136,28 +136,8 @@ class InstallQueueCommand
 
     protected function updateAppBootstrap(): void
     {
-        echo "\n  \033[34m[6/7]\033[0m Hooking bootstrap/queue.php into bootstrap/app.php...\n";
-
-        $appPath = base_path('bootstrap/app.php');
-        $content = file_get_contents($appPath);
-        $tag     = '// [queue]';
-
-        if (str_contains($content, $tag)) {
-            echo "    ✓ Already hooked, skipping.\n";
-            return;
-        }
-
-        $inject = "\n// [queue]\n\$queueManager = require __DIR__ . '/queue.php';\n";
-
-        // Inject just before "return \$container;"
-        $content = str_replace(
-            'return $container;',
-            $inject . "\nreturn \$container;",
-            $content
-        );
-
-        file_put_contents($appPath, $content);
-        echo "    + Injected queue bootstrap into bootstrap/app.php\n";
+        echo "\n  \033[34m[6/7]\033[0m Queue bootstrap is loaded automatically by Application...\n";
+        echo "    ✓ No changes to bootstrap/app.php are required.\n";
     }
 
     protected function appendEnv(): void
@@ -191,31 +171,20 @@ class InstallQueueCommand
 
     protected function registerInKernel(): void
     {
-        $kernelPath = base_path('app/Console/Kernel.php');
-        $content    = file_get_contents($kernelPath);
+        $consolePath = base_path('routes/console.php');
+        $content = file_exists($consolePath) ? file_get_contents($consolePath) : "<?php\n";
 
-        $useStatement = 'use App\Console\Commands\QueueWorkCommand;';
-        $classEntry   = 'QueueWorkCommand::class,';
+        $registration = '$kernel->register(new \\App\\Console\\Commands\\QueueWorkCommand);';
 
         if (str_contains($content, 'QueueWorkCommand')) {
+            echo "    ✓ Queue command already registered, skipping.\n";
             return;
         }
 
-        // Add use statement after last use
-        $content = preg_replace(
-            '/(use Larix\\App\\Console\\Commands\\[^;]+;)(?!.*use Larix)/s',
-            '$1' . "\n" . $useStatement,
-            $content
-        );
+        $content = rtrim($content) . "\n\n// Register the queue worker command.\n" . $registration . "\n";
+        file_put_contents($consolePath, $content);
 
-        // Add to $commands array
-        $content = str_replace(
-            'ServeCommand::class,',
-            'ServeCommand::class,' . "\n        " . $classEntry,
-            $content
-        );
-
-        file_put_contents($kernelPath, $content);
+        echo "    + Registered queue:work in routes/console.php\n";
     }
 
     // ---------------------------------------------------------------
