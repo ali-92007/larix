@@ -98,8 +98,13 @@ PHP;
 <?php
 
 use Illuminate\Cache\CacheManager;
+use Illuminate\Filesystem\Filesystem;
 
 global $container;
+
+if (!$container->bound('files')) {
+    $container->instance('files', new Filesystem);
+}
 
 $cacheManager = new CacheManager($container);
 
