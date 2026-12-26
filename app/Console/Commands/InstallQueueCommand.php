@@ -203,7 +203,7 @@ class InstallQueueCommand
 
         // Add use statement after last use
         $content = preg_replace(
-            '/(use Larix\\\\App\\\\Console\\\\Commands\\\\[^;]+;)(?!.*use Larix)/s',
+            '/(use Larix\\App\\Console\\Commands\\[^;]+;)(?!.*use Larix)/s',
             '$1' . "\n" . $useStatement,
             $content
         );

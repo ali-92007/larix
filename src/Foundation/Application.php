@@ -1,19 +1,19 @@
 <?php
 
-namespace Larix\\Foundation;
+namespace Larix\Foundation;
 
-use Illuminate\\Config\\Repository;
-use Illuminate\\Container\\Container;
-use Illuminate\\Database\\Capsule\\Manager as Capsule;
-use Illuminate\\Events\\Dispatcher;
-use Illuminate\\Routing\\CallableDispatcher;
-use Illuminate\\Routing\\ControllerDispatcher;
-use Illuminate\\Routing\\Contracts\\CallableDispatcher as CallableDispatcherContract;
-use Illuminate\\Routing\\Contracts\\ControllerDispatcher as ControllerDispatcherContract;
-use Illuminate\\Routing\\Router;
-use Illuminate\\Support\\Facades\\Facade;
-use Illuminate\\Http\\Request;
-use Symfony\\Component\\HttpFoundation\\Response;
+use Illuminate\Config\Repository;
+use Illuminate\Container\Container;
+use Illuminate\Database\Capsule\Manager as Capsule;
+use Illuminate\Events\Dispatcher;
+use Illuminate\Routing\CallableDispatcher;
+use Illuminate\Routing\ControllerDispatcher;
+use Illuminate\Routing\Contracts\CallableDispatcher as CallableDispatcherContract;
+use Illuminate\Routing\Contracts\ControllerDispatcher as ControllerDispatcherContract;
+use Illuminate\Routing\Router;
+use Illuminate\Support\Facades\Facade;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class Application
 {
@@ -81,7 +81,7 @@ class Application
         }
 
         $this->container->instance('config', $config);
-        $this->container->instance(\\Illuminate\\Contracts\\Config\\Repository::class, $config);
+        $this->container->instance(\Illuminate\Contracts\Config\Repository::class, $config);
     }
 
     protected function registerEvents(): void
