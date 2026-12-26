@@ -85,14 +85,22 @@ if (!function_exists('env')) {
 }
 
 if (! function_exists('abort')) {
-    function abort($code, $message = '', array $headers = [])
+    /**
+     * Throw an HTTP exception that will be rendered by the central exception handler.
+     *
+     * @param array<string, string|string[]> $headers
+     */
+    function abort(int $code, string $message = '', array $headers = []): never
     {
-        foreach ($headers as $name => $value) {
-            header($name . ': ' . $value);
+        if ($code < 400 || $code > 599) {
+            throw new \\InvalidArgumentException('HTTP abort status code must be between 400 and 599.');
         }
-        if (!in_array(\PHP_SAPI, ['cli', 'phpdbg', 'embed'], true) && !headers_sent()) {
-            header('HTTP/1.1 500 Internal Server Error', true, 500);
-        }
-        return $message;
+
+        throw new \\Symfony\\Component\\HttpKernel\\Exception\\HttpException(
+            $code,
+            $message,
+            null,
+            $headers
+        );
     }
 }
