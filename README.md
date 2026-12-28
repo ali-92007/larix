@@ -2,11 +2,29 @@
 
 A lightweight, Laravel-inspired PHP framework focused on a small core and a familiar developer experience.
 
+[![CI](https://github.com/ali-92007/larix/actions/workflows/ci.yml/badge.svg)](https://github.com/ali-92007/larix/actions/workflows/ci.yml)
+
 ## Requirements
 
-- PHP 8.3+
+- PHP 8.4.1+
 - Composer
 - PDO extension and the PDO driver for your database
+
+## Continuous integration
+
+GitHub Actions runs on every push to `main`, every pull request targeting `main`,
+and version tags matching `v*`. The pipeline checks the project on PHP 8.4 and
+8.5 independently:
+
+- Composer manifest and lock-file validation
+- Installation from the committed `composer.lock`
+- Dependency security audit
+- PHP syntax validation for project source and entrypoint files
+
+A failed check is reported against the commit or pull request in the GitHub
+Actions tab. The repository does not yet have an automated PHPUnit test suite,
+so a green run currently means dependency, Composer, and syntax checks passed;
+it is not a guarantee of runtime behavior.
 
 ## Installation
 
